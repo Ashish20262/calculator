@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body>
+    <section class="text-dark">
+        <form action="" class="col-xl-4 mx-auto pt-5 shawod p-5">
+            <div class="pt-5">
+                <input type="text" placeholder="Enter Frist Number" id="value1" class="form-control">
+            </div>
+            <div class="pt-5">
+                <input type="text" placeholder="Enter secoundrist Number" id="value2" class="form-control">
+            </div>
+            <div class="pt-5">
+                <input type="text" placeholder="Out Put" id="result" class="form-control">
+            </div>
+
+            <div class="btn-group mt-5">
+                <button type="button" class="btn btn-info " onclick="calc(1)">+</button>
+                <button type="button" class="btn btn-dark" onclick="calc(2)">-</button>
+                <button type="button" class="btn btn-warning" onclick="calc(3)">*</button>
+                <button type="button" class="btn btn-danger" onclick="calc(4)">/</button>
+                <button type="button" class="btn btn-info" onclick="calc(5)">%</button>
+            </div>
+            <div onclick="output()"></div>
+        </form>
+    </section>
+
+    <script>
+        function calc(choice) {
+            let value1 = document.getElementById('value1').value
+            let value2 = document.getElementById('value2').value
+
+            // string to number convert
+            value1 = Number(value1)
+            value2 = Number(value2)
+
+            var output, operation;
+
+            switch (choice) {
+                case 1:
+                    // alert(value1 + value2)
+                    //  output = `Addition of ${value1} and ${value2} =  ${value1 + value2}`
+
+                    output = value1 + value2
+                    operation = "Addition"
+                    break;
+                case 2:
+                    // alert(value1 - value2)
+                    //output = `sub of ${value1} and ${value2} =  ${value1 - value2}`
+
+                    output = value1 - value2
+                    operation = "sub"
+                    break;
+                case 3:
+                    // alert(value1 * value2)
+                    //output = Multification of ${value1} and ${value2} =  ${value1 * value2}`
+
+                    output = value1 * value2
+                    operation = "Multification"
+                    break;
+                case 4:
+                    // alert(value1 / value2)
+                    //output = `Division of ${value1} and ${value2} =  ${(value1 / value2.toFixed(4))}`
+
+                    output = value1 / value2
+                    operation = "Division"
+                    break;
+                case 5:
+                    // alert(value1 % value2)
+                   // output = `moduls of ${value1} and ${value2} =  ${(value1 % value2.toFixed(4))}`
+
+                    output = value1 % value2
+                    operation = "moduls"
+                    break;
+
+                default:
+                    alert("wrong choice")
+            }
+
+            const result = `${operation} of ${value1} and ${value2} =${output}`
+
+            // document.getElementById('result').value = output; 
+            document.getElementById('result').value = result;
+
+        }
+
+
+    </script>
+</body>
+
+</html>
